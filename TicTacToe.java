@@ -57,10 +57,18 @@ public class TicTacToe {
             System.out.println();
         }
 
-        // --- Use Case: User Input Handling ---
+        // --- Use Case: User Input Handling & Computer Move ---
         Scanner scanner = new Scanner(System.in);
-        int slot = getPlayerInput(scanner);
-        System.out.println("Player " + currentPlayer + " selected slot: " + slot);
+        int slot;
+        
+        if (currentPlayer == 1) { // Assuming Player 1 is Human
+            slot = getPlayerInput(scanner);
+            System.out.println("Player 1 selected slot: " + slot);
+        } else { // Assuming Player 2 is Computer
+            System.out.println("Player 2 (Computer) is making a move...");
+            slot = getComputerInput(random, board);
+            System.out.println("Player 2 selected slot: " + slot);
+        }
         
         // --- Use Case 4: Convert Slot to Indices ---
         int[] indices = convertSlotToIndices(slot);
@@ -115,5 +123,19 @@ public class TicTacToe {
     // Method to place the symbol on the board
     public static void placeMove(int row, int col, char symbol, char[][] board) {
         board[row][col] = symbol; // State Update using Array Indexing
+    }
+
+    // --- Use Case 7: Computer Move ---
+    // Method to handle computer input for slot selection
+    public static int getComputerInput(Random random, char[][] board) {
+        int slot;
+        while (true) {
+            slot = random.nextInt(9) + 1; // Generate random slot 1-9
+            int[] indices = convertSlotToIndices(slot); // Convert to indices
+            if (isValidMove(indices[0], indices[1], board)) { // Validate move
+                break; // Valid move found, exit loop
+            }
+        }
+        return slot;
     }
 }
