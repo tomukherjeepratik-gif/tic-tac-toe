@@ -62,6 +62,12 @@ public class TicTacToe {
         int slot = getPlayerInput(scanner);
         System.out.println("Player " + currentPlayer + " selected slot: " + slot);
         
+        // --- Use Case 4: Convert Slot to Indices ---
+        int[] indices = convertSlotToIndices(slot);
+        int row = indices[0];
+        int col = indices[1];
+        System.out.println("Mapped to Row: " + row + ", Column: " + col);
+
         scanner.close();
     }
 
@@ -70,5 +76,13 @@ public class TicTacToe {
         System.out.print("Enter a slot number (1-9): ");
         int slot = scanner.nextInt();
         return slot;
+    }
+
+    // Method to convert slot number to row and column indices
+    public static int[] convertSlotToIndices(int slot) {
+        int zeroBasedIndex = slot - 1; // Zero-based Indexing
+        int row = zeroBasedIndex / 3;  // Division for row
+        int col = zeroBasedIndex % 3;  // Modulo for column
+        return new int[]{row, col};
     }
 }
