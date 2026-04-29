@@ -45,7 +45,65 @@ public class TicTacToe {
             }
         }
 
-        // Print the board on the console in a readable format
+        printBoard(board);
+
+        // --- Use Case 8: Game Loop (Continue gameplay until win or draw) ---
+        boolean gameEnded = false; // Game State Flag
+        Scanner scanner = new Scanner(System.in);
+        
+        while (!gameEnded) { // While Loop
+            System.out.println("\n--- Player " + currentPlayer + "'s Turn ---");
+            int slot;
+            int row, col;
+            
+            // Loop until a valid move is made
+            while (true) {
+                if (currentPlayer == 1) { // Assuming Player 1 is Human
+                    slot = getPlayerInput(scanner);
+                    System.out.println("Player 1 selected slot: " + slot);
+                } else { // Assuming Player 2 is Computer
+                    System.out.println("Player 2 (Computer) is making a move...");
+                    slot = getComputerInput(random, board);
+                    System.out.println("Player 2 selected slot: " + slot);
+                }
+                
+                int[] indices = convertSlotToIndices(slot);
+                row = indices[0];
+                col = indices[1];
+                
+                if (isValidMove(row, col, board)) {
+                    System.out.println("Move accepted.");
+                    break;
+                } else {
+                    System.out.println("Move rejected. Invalid or occupied slot. Try again.");
+                }
+            }
+            
+            // --- Use Case 6: Update the board with the given symbol ---
+            char currentSymbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
+            placeMove(row, col, currentSymbol, board);
+            System.out.println("Board updated!");
+            
+            printBoard(board);
+            
+            // Check win/draw
+            if (checkWin(board, currentSymbol)) {
+                System.out.println("Player " + currentPlayer + " wins!");
+                gameEnded = true;
+            } else if (checkDraw(board)) {
+                System.out.println("It's a draw!");
+                gameEnded = true;
+            } else {
+                // Turn Switching
+                currentPlayer = (currentPlayer == 1) ? 2 : 1;
+            }
+        }
+
+        scanner.close();
+    }
+
+    // Method to print the board
+    public static void printBoard(char[][] board) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 if (j == 2) {
@@ -56,47 +114,12 @@ public class TicTacToe {
             }
             System.out.println();
         }
-
-        // --- Use Case: User Input Handling & Computer Move ---
-        Scanner scanner = new Scanner(System.in);
-        int slot;
-        
-        if (currentPlayer == 1) { // Assuming Player 1 is Human
-            slot = getPlayerInput(scanner);
-            System.out.println("Player 1 selected slot: " + slot);
-        } else { // Assuming Player 2 is Computer
-            System.out.println("Player 2 (Computer) is making a move...");
-            slot = getComputerInput(random, board);
-            System.out.println("Player 2 selected slot: " + slot);
-        }
-        
-        // --- Use Case 4: Convert Slot to Indices ---
-        int[] indices = convertSlotToIndices(slot);
-        int row = indices[0];
-        int col = indices[1];
-        System.out.println("Mapped to Row: " + row + ", Column: " + col);
-
-        // --- Use Case 5: Validating the Move ---
-        boolean isValid = isValidMove(row, col, board);
-        if (isValid) {
-            System.out.println("Move accepted.");
-            
-            // --- Use Case 6: Update the board with the given symbol ---
-            char currentSymbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
-            placeMove(row, col, currentSymbol, board);
-            System.out.println("Board updated!");
-        } else {
-            System.out.println("Move rejected. Invalid or occupied slot.");
-        }
-
-        scanner.close();
     }
 
     // Method to handle user input for slot selection
     public static int getPlayerInput(Scanner scanner) {
         System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
-        return slot;
+        return scanner.nextInt();
     }
 
     // Method to convert slot number to row and column indices
@@ -137,5 +160,32 @@ public class TicTacToe {
             }
         }
         return slot;
+    }
+
+    // Method to check for a win
+    public static boolean checkWin(char[][] board, char symbol) {
+        for (int i = 0; i < 3; i++) {
+            if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+                (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+                return true;
+            }
+        }
+        if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+            (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
+            return true;
+        }
+        return false;
+    }
+
+    // Method to check for a draw
+    public static boolean checkDraw(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
