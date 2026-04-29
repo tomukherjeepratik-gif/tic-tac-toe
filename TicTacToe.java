@@ -68,6 +68,14 @@ public class TicTacToe {
         int col = indices[1];
         System.out.println("Mapped to Row: " + row + ", Column: " + col);
 
+        // --- Use Case 5: Validating the Move ---
+        boolean isValid = isValidMove(row, col, board);
+        if (isValid) {
+            System.out.println("Move accepted.");
+        } else {
+            System.out.println("Move rejected. Invalid or occupied slot.");
+        }
+
         scanner.close();
     }
 
@@ -84,5 +92,18 @@ public class TicTacToe {
         int row = zeroBasedIndex / 3;  // Division for row
         int col = zeroBasedIndex % 3;  // Modulo for column
         return new int[]{row, col};
+    }
+
+    // Method to validate if the move is within bounds and the cell is empty
+    public static boolean isValidMove(int row, int col, char[][] board) {
+        // Boundary Checking
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+        return true;
     }
 }
