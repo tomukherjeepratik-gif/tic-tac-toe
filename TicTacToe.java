@@ -72,6 +72,11 @@ public class TicTacToe {
         boolean isValid = isValidMove(row, col, board);
         if (isValid) {
             System.out.println("Move accepted.");
+            
+            // --- Use Case 6: Update the board with the given symbol ---
+            char currentSymbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
+            placeMove(row, col, currentSymbol, board);
+            System.out.println("Board updated!");
         } else {
             System.out.println("Move rejected. Invalid or occupied slot.");
         }
@@ -105,5 +110,10 @@ public class TicTacToe {
             return false;
         }
         return true;
+    }
+
+    // Method to place the symbol on the board
+    public static void placeMove(int row, int col, char symbol, char[][] board) {
+        board[row][col] = symbol; // State Update using Array Indexing
     }
 }
